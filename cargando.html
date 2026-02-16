@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><div style="display: none;"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validando...</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Fondo igual al anterior para continuidad */
+            background-color: #f4f4f4; 
+            flex-direction: column;
+        }
+
+        .loader-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        /* La animación del círculo (Spinner) */
+        .spinner {
+            border: 5px solid #f3f3f3; /* Gris claro */
+            border-top: 5px solid #0056b3; /* Azul corporativo */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h3 {
+            color: #0056b3;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        p {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+        <div class="spinner"></div>
+        <h3>Iniciando solicitud</h3>
+        <p>Por favor espere un momento...</p>
+    </div>
+
+    <script>
+        // Esperar 5 segundos (5000 milisegundos)
+        setTimeout(function() {
+            // Redirigir a la siguiente página
+            // Cambia 'index2.html' por el nombre real de tu siguiente paso
+            window.location.href = 'index2.html'; 
+        }, 3000);
+    </script>
+
+
+</body></html>

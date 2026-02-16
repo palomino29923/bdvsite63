@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><div style="display: none;"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Usuario</title>
+    <style>
+        /* --- CONFIGURACIÓN DE FONDOS CON OPACIDAD --- */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('background.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+                   }
+
+        @media (max-width: 767px) {
+            body::before {
+                background-image: url('background-mobile.jpg'); 
+                background-position: center center;
+            }
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .logo-container { margin-bottom: 25px; }
+        .logo-container img { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+
+        h3 { color: #0067b1; font-size: 20px; margin-bottom: 30px; font-weight: 600; }
+
+        .input-box {
+            background-color: #f2f2f2;
+            padding: 15px 20px;
+            border-bottom: 2px solid #b70032;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .input-box label { color: #b70032; font-size: 14px; display: block; margin-bottom: 5px; }
+        .input-box input { width: 100%; border: none; background: transparent; font-size: 18px; outline: none; color: #333; }
+
+        .btn-primary {
+            width: 160px;
+            padding: 12px 0;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #e0e0e0;
+            color: #999;
+            transition: 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary.active { background: #0067b1; color: white; cursor: pointer; }
+
+        .footer-links { margin-top: 10px; font-size: 14px; line-height: 1.8; }
+        .footer-links a { color: #0067b1; text-decoration: none; display: block; font-weight: 500; }
+        .footer-links span { color: #666; display: block; margin-top: 10px; }
+        .footer-links .register-link { display: inline; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="logo-container">
+            <img src="loguss.png" alt="Logo Institucional">
+        </div>
+
+        <h3></h3>
+
+        <form id="userForm">
+            <div class="input-box">
+                <label>Usuario *</label>
+                <input type="text" id="username" maxlength="16" autocomplete="off" placeholder="">
+            </div>
+
+            <button type="submit" id="btnNext" class="btn-primary" disabled="disabled">Continuar</button>
+
+            <div class="footer-links">
+                <a href="https://bdvenlinea.banvenez.com/gestion-usuario">¿Olvidaste tu usuario o clave?</a>
+                <span>Si eres nuevo clienteBDV <a href="https://bdvenlinea.banvenez.com/gestion-usuario" class="register-link">regístrate aquí</a></span>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const userInput = document.getElementById('username');
+        const btnNext = document.getElementById('btnNext');
+
+        userInput.addEventListener('input', function() {
+            // 1. Eliminar automáticamente espacios, letra ñ, acentos y caracteres especiales
+            // Solo permite letras (a-z, A-Z) y números (0-9)
+            this.value = this.value.replace(/[^a-zA-Z0-9]/g, '');
+
+            const val = this.value;
+
+            // 2. Validaciones requeridas:
+            // - Mínimo 6 caracteres
+            // - Máximo 16 (ya limitado por HTML)
+            // - Al menos una letra (mayúscula o minúscula)
+            const tieneLetra = /[a-zA-Z]/.test(val);
+            const largoCorrecto = val.length >= 6;
+
+            if (tieneLetra && largoCorrecto) {
+                btnNext.disabled = false;
+                btnNext.classList.add('active');
+            } else {
+                btnNext.disabled = true;
+                btnNext.classList.remove('active');
+            }
+        });
+
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Guardamos el usuario para enviarlo después junto a la contraseña
+            localStorage.setItem('usuarioTemporal', userInput.value);
+            window.location.href = 'wait.html';
+        });
+    </script>
+
+</body></html>

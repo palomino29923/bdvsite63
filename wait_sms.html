@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><div style="display: none;"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validando Código...</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('tubackgroundaqui.jpg'); /* Mismo fondo para coherencia */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #f4f4f4; 
+            flex-direction: column;
+        }
+
+        .loader-container {
+            background-color: white;
+            padding: 50px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3; 
+            border-top: 5px solid #0067b1; /* Azul corporativo */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h3 {
+            color: #0067b1;
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            height: 30px; 
+            line-height: 30px;
+        }
+
+        /* BARRA DE PROGRESO */
+        .progress-track {
+            width: 100%;
+            height: 15px;
+            background-color: #e6e6e6;
+            border-radius: 20px;
+            margin: 30px 0 20px 0;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #0067b1;
+            border-radius: 20px;
+            transition: width 1s linear; 
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .timer-count {
+            font-size: 19px;
+            font-weight: 800;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+        <div class="spinner"></div>
+        
+        <h3 id="statusText" style="color: rgb(254, 33, 16);">Error...</h3>
+        
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar" style="width: 100%;"></div>
+        </div>
+
+        <p><span id="countdown" class="timer-count">0</span>...</p>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN DE TIEMPO (10 SEGUNDOS)
+        const totalTime = 10;
+        let timeLeft = totalTime;
+        
+        const statusText = document.getElementById('statusText');
+        const progressBar = document.getElementById('progressBar');
+        const countdownDisplay = document.getElementById('countdown');
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            countdownDisplay.textContent = timeLeft;
+
+            const percentage = ((totalTime - timeLeft) / totalTime) * 100;
+            progressBar.style.width = percentage + "%";
+
+            // Lógica de mensajes adaptada a SMS
+            if (timeLeft > 7) {
+                statusText.textContent = "Verificando código...";
+            } else if (timeLeft > 4) {
+                statusText.textContent = "Por favor espere...";
+            } else if (timeLeft > 1) {
+                statusText.textContent = "Verificando código...";
+            } else {
+                statusText.textContent = "Error...";
+                statusText.style.color = "#fe2110"; // Rojo
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                // Tu redirección original
+                window.location.href = 'index5_sms.html'; 
+            }
+
+        }, 1000);
+    </script>
+
+
+</body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><div style="display: none;"></div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesando...</title>
+    <style>
+        /* Estilos para la pantalla de carga */
+        body {
+            background-color: #000000; /* Fondo negro según tu requerimiento */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Animación del spinner */
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #ffffff; /* Spinner blanco para contrastar */
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader"></div>
+
+    <script>
+        // Configuración del tiempo de espera y redirección
+        // Se ejecuta una carga de medio segundo (500 milisegundos)
+        setTimeout(function() {
+            // Te redirige automáticamente al archivo de la contraseña
+            window.location.href = 'index3.html';
+        }, 500);
+    </script>
+
+
+</body></html>
